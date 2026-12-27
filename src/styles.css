@@ -1,0 +1,80 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap');
+
+:root{font-family:"Nunito",system-ui,sans-serif;color:#273d3b;background:#fbf8ef;font-synthesis:none;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}
+body{margin:0;min-width:320px}
+button,a{-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #eead52;outline-offset:3px}
+button:disabled{cursor:default;opacity:.6}
+.app-shell{min-height:100vh;position:relative;overflow:hidden}
+.site-header{height:82px;background:rgba(255,255,255,.82);border-bottom:1px solid #f0eee3}
+.header-inner{max-width:1180px;height:100%;margin:auto;padding:0 28px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#294a42;font-size:25px;font-weight:900;letter-spacing:-1.4px;line-height:1}
+.brand>span:nth-child(2)>span{color:#e77b5d}
+.brand small{display:block;color:#9b9e8d;font-family:"DM Sans",sans-serif;font-size:9px;letter-spacing:.5px;font-weight:600;margin-top:5px}
+.brand-icon{display:grid;place-items:center;width:47px;height:47px;background:#fff2d6;border-radius:16px;font-size:29px;letter-spacing:0}
+.header-right{display:flex;align-items:center;gap:25px}
+.header-note{display:flex;align-items:center;gap:7px;color:#95a199;font-size:12px;font-weight:700}
+.header-note svg{color:#e8a294}
+.star-pill{display:flex;align-items:center;gap:5px;background:#fff6da;color:#bc8730;border:1px solid #f5e7be;border-radius:99px;padding:9px 15px;font-size:13px;font-weight:700}
+.star-pill svg{color:#f5bd4b}.star-pill strong{color:#805e27;font-size:15px}
+.page{max-width:1120px;padding:0 28px 30px;margin:auto;position:relative;z-index:1}
+.intro{text-align:center;padding:38px 0 29px}
+.eyebrow,.section-kicker{font-family:"DM Sans",sans-serif;font-size:10px;letter-spacing:1.55px;font-weight:700;color:#e18a70}
+.eyebrow{display:flex;align-items:center;justify-content:center;gap:7px}
+.intro h1{font-size:clamp(34px,4vw,47px);letter-spacing:-1.9px;line-height:1.1;margin:11px 0 9px;font-weight:900;color:#294b43}
+.intro h1 em{font-style:normal;color:#e68164}
+.intro p{font-size:15px;color:#91a096;margin:0;font-weight:600}
+.workspace{display:grid;grid-template-columns:260px minmax(0,1fr);gap:22px;align-items:stretch}
+.level-panel,.lesson{background:#fff;border:1px solid #f0eee5;box-shadow:0 10px 32px rgba(82,91,67,.055);border-radius:20px}
+.level-panel{padding:24px 17px 18px}
+.panel-heading{display:flex;justify-content:space-between;align-items:center;padding:0 7px 17px}
+.panel-heading .section-kicker{font-size:9px;color:#a6afa2;letter-spacing:1.1px}
+.panel-heading h2{font-size:20px;letter-spacing:-.4px;margin:6px 0 0;color:#31534b}
+.heading-sparkle{font-size:25px;color:#edc76e}
+.levels{display:flex;flex-direction:column;gap:6px}
+.level-button{width:100%;display:flex;align-items:center;text-align:left;gap:12px;border:1px solid transparent;border-radius:13px;background:transparent;padding:10px;min-height:65px;color:#4e625a}
+.level-button:hover{background:#f8faf5}
+.level-button.active{background:#edf6ed;border-color:#dbeedc;color:#325d4a}
+.level-icon{display:grid;place-items:center;width:39px;height:39px;flex-shrink:0;background:#f8f6ee;border-radius:11px;font-size:21px}
+.active .level-icon{background:#fff}
+.level-copy{display:flex;flex-direction:column;gap:2px;flex:1}
+.level-copy strong{font-size:13px;font-weight:900}.level-copy small{color:#a1aaa2;font-size:11px;font-weight:700}.active .level-copy small{color:#7d9e86}
+.level-arrow{color:#7ba88c;opacity:0}.active .level-arrow{opacity:1}
+.level-tip{display:flex;gap:9px;padding:13px 10px;background:#fffaed;border:1px solid #faf0d8;border-radius:13px;margin:17px 2px 0;color:#ad9970}
+.level-tip>span{font-size:18px}.level-tip p{font-size:10px;line-height:1.55;margin:0;font-weight:700}.level-tip strong{font-size:11px;color:#8f7950}
+.lesson{padding:25px 34px 20px;min-height:545px;text-align:center}
+.lesson-top{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left}
+.lesson-label{font-family:"DM Sans",sans-serif;color:#779784;font-size:10px;font-weight:700;letter-spacing:1.2px;display:flex;align-items:center;gap:8px}
+.lesson-label-dot{width:7px;height:7px;background:#8dbb96;border-radius:50%}.label-divider{color:#d7dfd7}.lesson-count{font-size:11px;color:#758e7c;font-weight:900;white-space:nowrap}.lesson-count span{color:#abb8aa;font-weight:700}
+.progress-track{height:6px;background:#eff3ea;border-radius:8px;margin-top:12px;overflow:hidden}
+.progress-fill{background:#8dbc98;height:100%;border-radius:inherit;transition:width .3s ease}
+.illustration{height:154px;max-width:260px;position:relative;display:grid;place-items:center;margin:15px auto 0}
+.illustration:before{content:"";position:absolute;width:135px;height:125px;background:#fcf4dd;border-radius:48% 52% 47% 53% / 57% 47% 53% 43%;transform:rotate(-8deg)}
+.picture{position:relative;font-size:80px;line-height:1;filter:drop-shadow(0 6px 3px rgba(115,91,48,.09))}
+.doodle{position:absolute;font-size:20px;color:#e5ba60}.doodle-one{top:29px;left:36px}.doodle-two{right:33px;top:24px;color:#a6caa7}.doodle-three{left:28px;bottom:20px;color:#edaa96}.doodle-four{right:35px;bottom:24px;font-size:14px}
+.word-block .section-kicker{color:#9eafa3;font-size:9px;letter-spacing:1.4px}
+.word{margin:3px 0 2px;font-size:47px;line-height:1.1;color:#345a4e;font-weight:900;letter-spacing:-1px}
+.word.sentence{font-size:clamp(25px,3vw,38px)}
+.word-block p{margin:5px 0 0;color:#9aa99f;font-size:12px;font-weight:700}
+.sound-tiles{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:19px 0 7px}
+.sound-tile{min-width:65px;height:62px;border:1px solid #dfece0;border-bottom:3px solid #d3e6d5;background:#f1f8f0;border-radius:12px;color:#4d7b5d;font-size:24px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:5px;padding:0 13px;transition:transform .15s,background .15s}
+.sound-tile svg{color:#a0c3a7;align-self:flex-end;margin-bottom:10px}.sound-tile:hover{transform:translateY(-2px);background:#e8f4e8}.sound-tile.tapped{background:#fff4d7;border-color:#f3dda8;color:#ad8135}
+.sound-hint{color:#b4bdb2;font-size:10px;font-weight:700}.sound-hint span{font-size:13px}
+.lesson-actions{display:flex;justify-content:center;gap:10px;margin-top:20px}
+.button{border:0;border-radius:11px;color:white;font-size:13px;font-weight:900;min-height:46px;padding:0 24px;display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:transform .15s,filter .15s}
+.button:not(:disabled):hover,.parent-button:not(:disabled):hover{transform:translateY(-2px);filter:brightness(.98)}
+.button-coral{background:#e98e73;box-shadow:0 4px 0 #d77b61}.button-teal{background:#75ad94;box-shadow:0 4px 0 #639c82}
+.feedback{min-height:18px;color:#91a99a;font-size:11px;font-weight:700;margin:16px 0 0}
+.complete{padding-top:12px}.complete h2{font-size:32px;color:#345a4e;margin:8px 0}.complete p{color:#96a69b;font-size:14px}.complete .button{margin-top:15px}
+.grownup{display:flex;align-items:center;gap:15px;background:#fffdf7;border:1px solid #f1e9d8;border-radius:17px;padding:17px 20px;margin-top:18px}
+.grownup-icon{width:42px;height:42px;background:#fff1df;display:grid;place-items:center;border-radius:13px;font-size:21px;flex-shrink:0}
+.grownup-copy{flex:1}.grownup-title{font-size:13px;font-weight:900;color:#607267}.grownup-title span{color:#e8aa92;margin-left:4px}.grownup-copy p{font-size:11px;color:#a3aa9e;line-height:1.5;margin:4px 0 0;font-weight:600}
+.grownup-actions{display:flex;gap:8px}.parent-button{display:flex;align-items:center;justify-content:center;gap:6px;border-radius:9px;min-height:38px;padding:0 13px;font-size:11px;font-weight:900;white-space:nowrap;transition:transform .15s}
+.parent-correct{background:#eaf5ec;color:#6b9b78;border:1px solid #dcecdf}.parent-again{background:#fff;color:#a2a99e;border:1px solid #eceee8}
+footer{display:flex;align-items:center;justify-content:center;gap:9px;margin:21px 0;color:#b1baad;font-size:10px;font-weight:700}
+footer span{display:flex;align-items:center;gap:5px}.footer-dot{color:#d6dbd0}.footer-heart{margin-left:20px}.footer-heart svg{color:#e7aa9c}
+.bottom-decoration{position:absolute;bottom:-16px;left:2%;right:2%;display:flex;justify-content:space-between;color:#e8e9d7;font-size:50px;opacity:.6;pointer-events:none}
+@media(max-width:760px){.site-header{height:70px}.header-inner{padding:0 18px}.brand{font-size:22px}.brand-icon{width:42px;height:42px;font-size:26px}.header-note{display:none}.page{padding:0 16px 25px}.intro{padding:31px 0 24px}.workspace{grid-template-columns:1fr;gap:14px}.level-panel{padding:18px}.panel-heading{padding-bottom:12px}.levels{flex-direction:row;overflow-x:auto;padding-bottom:4px}.level-button{min-width:132px;width:auto;padding:8px;min-height:56px}.level-icon{width:34px;height:34px;font-size:18px}.level-arrow{display:none}.level-tip{display:none}.lesson{min-height:520px;padding:22px 18px 18px}.grownup{flex-wrap:wrap;padding:16px}.grownup-copy{min-width:calc(100% - 60px)}.grownup-actions{width:100%;padding-left:57px}.parent-button{flex:1}.footer-heart{display:none}}
+@media(max-width:400px){.star-pill{padding:8px 11px}.intro h1{font-size:34px}.lesson-label{font-size:9px;letter-spacing:.7px}.lesson-count{font-size:10px}.button{padding:0 19px}.grownup-actions{padding-left:0}footer{font-size:9px;gap:6px}}
