@@ -52,7 +52,22 @@ button:disabled{cursor:default;opacity:.6}
 .progress-fill{background:#8dbc98;height:100%;border-radius:inherit;transition:width .3s ease}
 .illustration{height:154px;max-width:260px;position:relative;display:grid;place-items:center;margin:15px auto 0}
 .illustration:before{content:"";position:absolute;width:135px;height:125px;background:#fcf4dd;border-radius:48% 52% 47% 53% / 57% 47% 53% 43%;transform:rotate(-8deg)}
-.picture{position:relative;font-size:80px;line-height:1;filter:drop-shadow(0 6px 3px rgba(115,91,48,.09))}
+.picture{position:relative;display:inline-block;width:110px;height:110px;filter:drop-shadow(0 6px 3px rgba(115,91,48,.09))}
+.picture-emoji{position:absolute;inset:0;font-size:74px;line-height:1;display:flex;align-items:center;justify-content:center}
+.picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity 0.25s}
+.picture img.loaded{opacity:1}
+.picture-placeholder{display:inline-flex;align-items:center;justify-content:center;width:80px;height:80px;border:2px dashed #dfece0;border-radius:12px;color:#9b9e8d;font-size:2.5rem}
+
+.tile-stage{position:relative;touch-action:none}
+.slide-bar{position:absolute;height:5px;background:#e8a294;border-radius:999px;transition:left .18s ease,width .18s ease;pointer-events:none}
+.tile-row{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+.picture-row{display:flex;justify-content:center;margin:14px 0 2px}
+.word.hidden-word{color:#c6d4c8}
+.word.revealed-word{animation:pop-in .4s ease}
+.picture.flip-in .picture-emoji{animation:flip-in .5s ease}
+@keyframes pop-in{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+@keyframes flip-in{0%{transform:rotateY(90deg);opacity:0}100%{transform:rotateY(0);opacity:1}}
+.sound-tile .sparkle{position:absolute;bottom:-4px;right:-4px}
 .doodle{position:absolute;font-size:20px;color:#e5ba60}.doodle-one{top:29px;left:36px}.doodle-two{right:33px;top:24px;color:#a6caa7}.doodle-three{left:28px;bottom:20px;color:#edaa96}.doodle-four{right:35px;bottom:24px;font-size:14px}
 .word-block .section-kicker{color:#9eafa3;font-size:9px;letter-spacing:1.4px}
 .word{margin:3px 0 2px;font-size:47px;line-height:1.1;color:#345a4e;font-weight:900;letter-spacing:-1px}
@@ -78,3 +93,21 @@ footer span{display:flex;align-items:center;gap:5px}.footer-dot{color:#d6dbd0}.f
 .bottom-decoration{position:absolute;bottom:-16px;left:2%;right:2%;display:flex;justify-content:space-between;color:#e8e9d7;font-size:50px;opacity:.6;pointer-events:none}
 @media(max-width:760px){.site-header{height:70px}.header-inner{padding:0 18px}.brand{font-size:22px}.brand-icon{width:42px;height:42px;font-size:26px}.header-note{display:none}.page{padding:0 16px 25px}.intro{padding:31px 0 24px}.workspace{grid-template-columns:1fr;gap:14px}.level-panel{padding:18px}.panel-heading{padding-bottom:12px}.levels{flex-direction:row;overflow-x:auto;padding-bottom:4px}.level-button{min-width:132px;width:auto;padding:8px;min-height:56px}.level-icon{width:34px;height:34px;font-size:18px}.level-arrow{display:none}.level-tip{display:none}.lesson{min-height:520px;padding:22px 18px 18px}.grownup{flex-wrap:wrap;padding:16px}.grownup-copy{min-width:calc(100% - 60px)}.grownup-actions{width:100%;padding-left:57px}.parent-button{flex:1}.footer-heart{display:none}}
 @media(max-width:400px){.star-pill{padding:8px 11px}.intro h1{font-size:34px}.lesson-label{font-size:9px;letter-spacing:.7px}.lesson-count{font-size:10px}.button{padding:0 19px}.grownup-actions{padding-left:0}footer{font-size:9px;gap:6px}}
+.slot-row{gap:8px}
+.slot{min-width:65px;height:62px;border:2px dashed #d3e6d5;background:#fbfdf9;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:#c6d4c8;padding:0 13px;transition:transform .15s,border-color .15s,background .15s}
+.slot.filled{border-style:solid;border-color:#f3dda8;background:#fff4d7;color:#ad8135}
+.slot-row.shake{animation:shake .45s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.bank-row{margin:16px 0 0;min-height:62px}
+/* Sentence Builder: word tokens are wider than sound tiles; the karaoke
+   highlight follows the sliding indicator beat. */
+.slot.word-token{min-width:78px;font-size:19px;padding:0 12px}
+.sound-tile.word-tile{min-width:78px;font-size:19px;padding:0 14px}
+.slot.karaoke{border-style:solid;border-color:#f3dda8;background:#fff4d7;color:#ad8135;transform:translateY(-3px) scale(1.05)}
+
+/* Mode chips for switching between Blend/Build/Sentence modes */
+.mode-chips{display:flex;gap:8px;margin:14px 0 8px;justify-content:center}
+.mode-chip{background:#f1f8f0;border:1px solid #dfece0;border-radius:99px;padding:6px 14px;font-size:12px;font-weight:700;color:#4d7b5a;transition:transform .15s,background .15s}
+.mode-chip:hover{transform:translateY(-2px);background:#e8f4e8}
+.mode-chip.active{background:#fff4d7;border-color:#f3dda8;color:#ad8135}
+@media(max-width:760px){.mode-chips{flex-wrap:wrap}.mode-chip{padding:5px 12px;font-size:11px}}
