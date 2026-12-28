@@ -99,3 +99,8 @@ footer span{display:flex;align-items:center;gap:5px}.footer-dot{color:#d6dbd0}.f
 .slot-row.shake{animation:shake .45s ease}
 @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
 .bank-row{margin:16px 0 0;min-height:62px}
+/* Sentence Builder: word tokens are wider than sound tiles; the karaoke
+   highlight follows the sliding indicator beat. */
+.slot.word-token{min-width:78px;font-size:19px;padding:0 12px}
+.sound-tile.word-tile{min-width:78px;font-size:19px;padding:0 14px}
+.slot.karaoke{border-style:solid;border-color:#f3dda8;background:#fff4d7;color:#ad8135;transform:translateY(-3px) scale(1.05)}
