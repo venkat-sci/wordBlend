@@ -10,7 +10,11 @@ import { speak } from '../lib/speak.js'
 // place so she can swap, and the parent ↩ dock (Task 7) can recycle the
 // level. The bank order is seeded by the sentence so a re-render never
 // reshuffles mid-attempt. Mic is not part of this game.
-export function SentenceGame({ level, solved, onSolved }) {
+//
+// `turn` is the shared-queue head index; it changes every time a word is
+// advanced or recycled, so the board resets per attempt even though the
+// same sentence repeats until the queue empties.
+export function SentenceGame({ level, turn, solved, onSolved }) {
   const sentence = level.sentences[0]
   const tokens = sentence.words
   const n = tokens.length
@@ -20,6 +24,7 @@ export function SentenceGame({ level, solved, onSolved }) {
   const [note, setNote] = useState('')
   const rowRef = useRef(null)
   const timers = useRef([])
+  const userRevealed = useRef(false) // true once the child's Check played karaoke this turn
 
   // Stable, sentence-seeded bank order: re-renders keep the same tile order.
   const bankOrder = useMemo(() => seededShuffle(n, hashString(sentence.target)), [n, sentence.target])
@@ -30,25 +35,40 @@ export function SentenceGame({ level, solved, onSolved }) {
   }, [])
   useEffect(() => clearTimers, [clearTimers])
 
-  // New level / sentence: reset the board.
+  // New attempt (word advanced/recycled, or level changed): reset the board.
   useEffect(() => {
     setPlaced(Array(n).fill(null))
     setIndicatorIndex(null)
     setPhase('idle')
     setNote('')
+    userRevealed.current = false
     clearTimers()
     return clearTimers
-  }, [level.id, n, clearTimers])
+  }, [turn, level.id, n, clearTimers])
 
-  // Parent dock marks the sentence solved: settle into the revealed state.
+  // Parent dock marked the sentence solved: reveal the row and play the
+  // karaoke read-out — but only if the child's own Check hasn't already
+  // played it this turn (onSolved is not called here; the star was earned
+  // by the dock's advance()).
   useEffect(() => {
-    if (solved) {
-      clearTimers()
-      setPlaced(tokens.map((_, i) => i))
-      setIndicatorIndex(null)
-      setPhase('idle')
-    }
-  }, [solved, clearTimers, tokens])
+    if (!solved || userRevealed.current) return
+    clearTimers()
+    setPlaced(tokens.map((_, i) => i))
+    setIndicatorIndex(null)
+    setPhase('reading')
+    setNote('')
+    speak(sentence.target, 0.75)
+    const beat = 850
+    tokens.forEach((_, i) => {
+      timers.current.push(setTimeout(() => setIndicatorIndex(i), 250 + i * beat))
+    })
+    timers.current.push(
+      setTimeout(() => {
+        setIndicatorIndex(null)
+        setPhase('idle')
+      }, 250 + tokens.length * beat + 400)
+    )
+  }, [solved, userRevealed, clearTimers, tokens, speak, sentence.target])
 
   const bankTokens = bankOrder.filter((i) => !placed.includes(i))
 
@@ -81,11 +101,12 @@ export function SentenceGame({ level, solved, onSolved }) {
       return
     }
     if (placed.every((v, i) => v === i)) {
-      // Karaoke: read the whole sentence once, glide the indicator under
-      // each word on an 850ms beat, then earn the star.
+      // Child's own success: play the karaoke read-out, mark it so the
+      // parent-dock effect below doesn't replay it, then earn the star.
       clearTimers()
       setPhase('reading')
       setNote('')
+      userRevealed.current = true
       speak(sentence.target, 0.75)
       const beat = 850
       tokens.forEach((_, i) => {
@@ -139,8 +160,8 @@ export function SentenceGame({ level, solved, onSolved }) {
         ))}
       </div>
       <div className="lesson-actions">
-        <button className="button button-coral" onClick={check} disabled={phase === 'reading'}>
-          {phase === 'reading' ? 'Reading…' : 'Check!'}
+        <button className="button button-coral" onClick={check} disabled={phase === 'reading' || solved}>
+          {phase === 'reading' ? 'Reading…' : solved ? 'Looking good!' : 'Check!'}
         </button>
       </div>
       {note && <p className="feedback">{note}</p>}

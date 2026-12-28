@@ -104,3 +104,10 @@ footer span{display:flex;align-items:center;gap:5px}.footer-dot{color:#d6dbd0}.f
 .slot.word-token{min-width:78px;font-size:19px;padding:0 12px}
 .sound-tile.word-tile{min-width:78px;font-size:19px;padding:0 14px}
 .slot.karaoke{border-style:solid;border-color:#f3dda8;background:#fff4d7;color:#ad8135;transform:translateY(-3px) scale(1.05)}
+
+/* Mode chips for switching between Blend/Build/Sentence modes */
+.mode-chips{display:flex;gap:8px;margin:14px 0 8px;justify-content:center}
+.mode-chip{background:#f1f8f0;border:1px solid #dfece0;border-radius:99px;padding:6px 14px;font-size:12px;font-weight:700;color:#4d7b5a;transition:transform .15s,background .15s}
+.mode-chip:hover{transform:translateY(-2px);background:#e8f4e8}
+.mode-chip.active{background:#fff4d7;border-color:#f3dda8;color:#ad8135}
+@media(max-width:760px){.mode-chips{flex-wrap:wrap}.mode-chip{padding:5px 12px;font-size:11px}}
